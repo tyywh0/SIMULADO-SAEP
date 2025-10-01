@@ -1,0 +1,80 @@
+Requisitos Funcionais do Sistema de Gestão de Estoque (SAEP)
+1. Autenticação de Usuários
+Objetivo: O sistema deve garantir que apenas usuários autorizados possam acessar e manipular as informações.
+
+
+Funcionalidade: 
+O sistema permitirá que o usuário se autentique usando seu nome de usuário e senha.
+Se a autenticação falhar, será exibida uma mensagem clara do erro (ex: "Usuário ou senha incorretos").
+O sistema permitirá que o usuário tente novamente em caso de falha.
+
+
+Tipo de usuário: Almoxarife, Administrador.
+2. Cadastro de Produtos (CRUD)
+Objetivo: O sistema deve permitir a inclusão, alteração e exclusão de produtos do estoque de forma eficiente.
+
+
+Funcionalidade:
+O usuário poderá cadastrar novos produtos com os seguintes campos obrigatórios:
+Nome
+Categoria (Filtro, Vela, Bateria, Sensor, etc.)
+Marca
+Modelo/Compatibilidade
+Unidade de Medida (unidade, caixa, etc.)
+Quantidade atual
+Estoque mínimo
+Local de armazenamento
+Data de validade (quando aplicável)
+
+
+O sistema permitirá a edição e exclusão de produtos já cadastrados.
+O sistema validará os campos obrigatórios e formatos de dados (ex: quantidade e estoque mínimo devem ser números inteiros).
+3. Movimentação de Estoque (Entrada/Saída)
+Objetivo: O sistema deve registrar as movimentações de estoque (entrada ou saída) de forma precisa e rastreável.
+
+
+Funcionalidade:
+O usuário poderá registrar movimentações de estoque do tipo "entrada" ou "saída".
+O sistema pedirá a data, quantidade, responsável e observações para cada movimentação.
+Para saídas, o sistema verificará se há estoque suficiente para a movimentação e, se necessário, emitirá um alerta de "estoque abaixo do mínimo".
+O sistema atualizará automaticamente a quantidade de estoque após cada movimentação.
+O histórico de movimentações será armazenado para consulta futura.
+4. Alertas de Estoque Mínimo
+Objetivo: O sistema deve garantir que os itens críticos sejam reabastecidos a tempo, evitando a falta de peças.
+
+
+Funcionalidade:
+O sistema disparará alertas visíveis na interface sempre que o estoque de um produto atingir ou estiver abaixo do nível mínimo configurado.
+Esses alertas serão destacados na interface principal do sistema (dashboard).
+5. Histórico de Movimentações
+Objetivo: Garantir rastreabilidade de todas as movimentações de estoque.
+
+
+Funcionalidade:
+O sistema manterá um histórico completo das movimentações, incluindo:
+Tipo de movimentação (entrada/saída)
+Quantidade
+Data
+Responsável
+Observações
+             Esse histórico será acessível a partir da interface de gestão de estoque.
+6. Visualização e Filtros de Produtos
+Objetivo: Facilitar a busca e visualização de produtos no estoque.
+
+
+Funcionalidade:
+O sistema deverá permitir a visualização de todos os produtos cadastrados em uma lista paginada.
+O sistema deve permitir a busca de produtos por nome ou por filtros como categoria, marca e compatibilidade.
+
+Requisitos Não Funcionais
+Desempenho: O sistema deve ser capaz de manipular um grande volume de dados (milhares de produtos e movimentações) sem comprometer a performance.
+
+
+Segurança: O sistema deverá garantir que as senhas sejam armazenadas de forma segura, utilizando criptografia adequada.
+
+
+Usabilidade: O sistema deve ser intuitivo, com foco na usabilidade. Todos os campos obrigatórios e ações principais devem ser fáceis de identificar.
+
+
+Acessibilidade: A interface do sistema deve ser acessível para pessoas com deficiências, garantindo contraste adequado, navegação por teclado e compatibilidade com leitores de tela.
+
